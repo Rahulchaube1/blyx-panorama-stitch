@@ -1,10 +1,12 @@
 # Panorama Stitch
 
-![Package logo](https://github.com/Rahulchaube1/blyx-panorama-stitch/raw/v0.1.1/editor/icon.png)
+![Kakapo](https://github.com/Rahulchaube1/blyx-panorama-stitch/raw/v0.1.2/editor/icon.png)
 
 Track overlapping frame pairs and require a solved alignment before blending.
 
-Audio, images and video · framework · 0.1.1
+Audio, images and video · framework · 0.1.2
+
+Framework bird: Kakapo.
 
 ## Drive the workflow
 
@@ -38,11 +40,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo panorama_stitch@0.1.1
+nest demo panorama_stitch@0.1.2
 blyxc native-run panorama_stitch-demo/main.blyx
 ```
 
-Install with `nest add panorama_stitch@0.1.1` and import `vendor::panorama_stitch::panorama_stitch`.
+Install with `nest add panorama_stitch@0.1.2` and import `vendor::panorama_stitch::panorama_stitch`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 
