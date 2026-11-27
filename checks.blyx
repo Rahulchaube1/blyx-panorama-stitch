@@ -1,0 +1,38 @@
+use std::cli;
+use vendor::panorama_stitch::panorama_stitch;
+
+fn main() {
+    let mut state = panorama_stitch_start();
+    state = panorama_stitch_step(state, "pairs", 2.0);
+    println!(panorama_stitch_command(state));
+    state = panorama_stitch_step(state, "pair", 2.0);
+    println!(panorama_stitch_command(state));
+    state = panorama_stitch_step(state, "solve", 0.0);
+    println!(panorama_stitch_command(state));
+    state = panorama_stitch_step(state, "aligned", 0.0);
+    println!(panorama_stitch_command(state));
+    state = panorama_stitch_step(state, "finish", 0.0);
+    println!(panorama_stitch_command(state));
+    println!(len(panorama_stitch_step([], "bad", 0.0)));
+    println!(panorama_stitch_command(panorama_stitch_step(panorama_stitch_start(), "unrecognized", 0.0)));
+    println!(len(panorama_stitch_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "pairs");
+    events = args_push(events, "pair");
+    events = args_push(events, "solve");
+    events = args_push(events, "aligned");
+    events = args_push(events, "finish");
+    println!(panorama_stitch_command(panorama_stitch_replay(events, [2, 2, 0, 0, 0])));
+    let branch_0 = panorama_stitch_step([0, 0, 0], "pairs", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && panorama_stitch_command(branch_0) == "match_pairs");
+    let branch_1 = panorama_stitch_step([1, 1, 0], "pair", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && panorama_stitch_command(branch_1) == "mark_matched");
+    let branch_2 = panorama_stitch_step([1, 0, 0], "solve", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && panorama_stitch_command(branch_2) == "fit_transform");
+    let branch_3 = panorama_stitch_step([2, 0, 0], "outliers", 1.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && panorama_stitch_command(branch_3) == "rematch_pairs");
+    let branch_4 = panorama_stitch_step([2, 0, 0], "aligned", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && panorama_stitch_command(branch_4) == "blend_tiles");
+    let branch_5 = panorama_stitch_step([3, 0, 0], "finish", 0.0);
+    println!(at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && panorama_stitch_command(branch_5) == "publish_panorama");
+}

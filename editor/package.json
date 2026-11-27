@@ -1,0 +1,28 @@
+{
+  "name": "blyx-panorama-stitch",
+  "displayName": "Panorama Stitch for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Track overlapping frame pairs and require a solved alignment before blending.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/panorama_stitch.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-panorama-stitch.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

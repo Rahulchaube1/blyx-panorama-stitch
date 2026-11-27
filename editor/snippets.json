@@ -1,0 +1,27 @@
+{
+  "panorama_stitch_start": {
+    "prefix": "panorama_stitch_start",
+    "body": "panorama_stitch_start()",
+    "description": "Panorama Stitch \u00b7 Track overlapping frame pairs and require a solved alignment before blending."
+  },
+  "panorama_stitch_step": {
+    "prefix": "panorama_stitch_step",
+    "body": "panorama_stitch_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Panorama Stitch \u00b7 Track overlapping frame pairs and require a solved alignment before blending."
+  },
+  "panorama_stitch_command": {
+    "prefix": "panorama_stitch_command",
+    "body": "panorama_stitch_command(${1:snapshot})",
+    "description": "Panorama Stitch \u00b7 Track overlapping frame pairs and require a solved alignment before blending."
+  },
+  "panorama_stitch_replay": {
+    "prefix": "panorama_stitch_replay",
+    "body": "panorama_stitch_replay(${1:events}, ${2:values})",
+    "description": "Panorama Stitch \u00b7 Track overlapping frame pairs and require a solved alignment before blending."
+  },
+  "Import panorama_stitch": {
+    "prefix": "use_panorama_stitch",
+    "body": "use vendor::panorama_stitch::panorama_stitch;",
+    "description": "Import the installed Panorama Stitch module"
+  }
+}
