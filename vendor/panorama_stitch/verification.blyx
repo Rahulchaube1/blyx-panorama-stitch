@@ -1,0 +1,60 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use panorama_stitch;
+
+pub fn panorama_stitch_verify_install() -> i64 {
+    let mut state = panorama_stitch_start();
+    state = panorama_stitch_step(state, "pairs", 2.0);
+    if (panorama_stitch_command(state)) != "match_pairs" { return 1; }
+    state = panorama_stitch_step(state, "pair", 2.0);
+    if (panorama_stitch_command(state)) != "mark_matched" { return 2; }
+    state = panorama_stitch_step(state, "solve", 0.0);
+    if (panorama_stitch_command(state)) != "fit_transform" { return 3; }
+    state = panorama_stitch_step(state, "aligned", 0.0);
+    if (panorama_stitch_command(state)) != "blend_tiles" { return 4; }
+    state = panorama_stitch_step(state, "finish", 0.0);
+    if (panorama_stitch_command(state)) != "publish_panorama" { return 5; }
+    if (len(panorama_stitch_step([], "bad", 0.0))) != 0 { return 6; }
+    if (panorama_stitch_command(panorama_stitch_step(panorama_stitch_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(panorama_stitch_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "pairs");
+    events = args_push(events, "pair");
+    events = args_push(events, "solve");
+    events = args_push(events, "aligned");
+    events = args_push(events, "finish");
+    if (panorama_stitch_command(panorama_stitch_replay(events, [2, 2, 0, 0, 0]))) != "publish_panorama" { return 9; }
+    let branch_0 = panorama_stitch_step([0, 0, 0], "pairs", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && panorama_stitch_command(branch_0) == "match_pairs") != true { return 10; }
+    let branch_1 = panorama_stitch_step([1, 1, 0], "pair", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && panorama_stitch_command(branch_1) == "mark_matched") != true { return 11; }
+    let branch_2 = panorama_stitch_step([1, 0, 0], "solve", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && panorama_stitch_command(branch_2) == "fit_transform") != true { return 12; }
+    let branch_3 = panorama_stitch_step([2, 0, 0], "outliers", 1.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && panorama_stitch_command(branch_3) == "rematch_pairs") != true { return 13; }
+    let branch_4 = panorama_stitch_step([2, 0, 0], "aligned", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && panorama_stitch_command(branch_4) == "blend_tiles") != true { return 14; }
+    let branch_5 = panorama_stitch_step([3, 0, 0], "finish", 0.0);
+    if (at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && panorama_stitch_command(branch_5) == "publish_panorama") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn panorama_stitch_check_name(code: i64) -> str {
+    if code == 1 { return "pairs 2.0: match_pairs"; }
+    if code == 2 { return "pair 2.0: mark_matched"; }
+    if code == 3 { return "solve 0.0: fit_transform"; }
+    if code == 4 { return "aligned 0.0: blend_tiles"; }
+    if code == 5 { return "finish 0.0: publish_panorama"; }
+    if code == 6 { return "len(panorama_stitch_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "panorama_stitch_command(panorama_stitch_step(panorama_stitch_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(panorama_stitch_replay(args_new(), [1]))"; }
+    if code == 9 { return "panorama_stitch_command(panorama_stitch_replay(events, [2, 2, 0, 0, 0]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && panorama_stitch_command(branch_0) == \"match_pairs\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && panorama_stitch_command(branch_1) == \"mark_matched\""; }
+    if code == 12 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && panorama_stitch_command(branch_2) == \"fit_transform\""; }
+    if code == 13 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && panorama_stitch_command(branch_3) == \"rematch_pairs\""; }
+    if code == 14 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && panorama_stitch_command(branch_4) == \"blend_tiles\""; }
+    if code == 15 { return "at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && panorama_stitch_command(branch_5) == \"publish_panorama\""; }
+    ""
+}

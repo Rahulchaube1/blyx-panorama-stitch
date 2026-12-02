@@ -4,7 +4,7 @@
 
 Track overlapping frame pairs and require a solved alignment before blending.
 
-Audio, images and video · framework · 0.1.2
+Audio, images and video · framework · 0.1.3
 
 Framework bird: Kakapo.
 
@@ -50,3 +50,20 @@ blyxc native-run panorama_stitch-demo/main.blyx
 Install with `nest add panorama_stitch@0.1.2` and import `vendor::panorama_stitch::panorama_stitch`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
+
+<!-- blyx-installation-check -->
+## Check the installation
+
+After extracting the Nest archive, run this command from the directory containing `vendor/`. The check uses the Blyx 0.2.3 general native toolchain.
+
+```sh
+blyxc native-run vendor/panorama_stitch/verify_install.blyx
+```
+
+On success it prints `panorama_stitch: installation checks passed` and exits with status 0. A failure prints its check number and description on standard error and exits with status 1. The cases exercise the package's state transitions, rejected inputs and replay.
+
+To call the 15 checks from your own Blyx test program, import `vendor::panorama_stitch::verification` and call `panorama_stitch_verify_install()`. The function returns zero on success or the first failed check number. Pass the number to `panorama_stitch_check_name(code)` to retrieve the description.
+
+The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
+
+<!-- /blyx-installation-check -->
