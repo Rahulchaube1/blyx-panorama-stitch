@@ -1,0 +1,4 @@
+Accepted events before retry
+1
+match_pairs
+publish_panorama
